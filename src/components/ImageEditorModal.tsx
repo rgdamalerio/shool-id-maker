@@ -17,7 +17,7 @@ export default function ImageEditorModal({
   onSave,
 }: ImageEditorModalProps) {
   const [currentSrc, setCurrentSrc] = useState(imageSrc);
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(0.3);
   const [rotation, setRotation] = useState(0); // 0, 90, 180, 270
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [brightness, setBrightness] = useState(100); // 50 - 150 %
@@ -33,7 +33,7 @@ export default function ImageEditorModal({
   useEffect(() => {
     if (isOpen) {
       setCurrentSrc(imageSrc);
-      setZoom(1);
+      setZoom(0.3);
       setRotation(0);
       setPan({ x: 0, y: 0 });
       setBrightness(100);
@@ -146,7 +146,7 @@ export default function ImageEditorModal({
   // Reset adjustments
   const handleReset = () => {
     setCurrentSrc(imageSrc);
-    setZoom(1);
+    setZoom(0.3);
     setRotation(0);
     setPan({ x: 0, y: 0 });
     setBrightness(100);
