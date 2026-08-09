@@ -78,17 +78,21 @@ const IDCardBack = forwardRef<HTMLDivElement, IDCardBackProps>(
             {schoolData.adviserName && (
               <div className="signature-block-portrait">
                 <p className="signature-name-portrait" style={{ color: theme.primary }}>
-                  {schoolData.adviserName}
+                  {schoolData.adviserName.toUpperCase()}
                 </p>
-                <p className="signature-title-portrait">{schoolData.adviserTitle || "ADVISER"}</p>
+                <p className="signature-title-portrait">
+                  {(schoolData.adviserTitle || "ADVISER").toUpperCase()}
+                </p>
               </div>
             )}
             {schoolData.headTeacherName && (
               <div className="signature-block-portrait">
                 <p className="signature-name-portrait" style={{ color: theme.primary }}>
-                  {schoolData.headTeacherName}
+                  {schoolData.headTeacherName.toUpperCase()}
                 </p>
-                <p className="signature-title-portrait">{schoolData.headTeacherTitle || "HEAD TEACHER III"}</p>
+                <p className="signature-title-portrait">
+                  {(schoolData.headTeacherTitle || "HEAD TEACHER III").toUpperCase()}
+                </p>
               </div>
             )}
           </div>

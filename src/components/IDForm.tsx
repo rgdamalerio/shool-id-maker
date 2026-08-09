@@ -29,7 +29,16 @@ export default function IDForm({
   const [isEditorOpen, setIsEditorOpen] = useState(false);
 
   const handleSchoolChange = (field: keyof SchoolData, value: string) => {
-    onSchoolDataChange({ ...schoolData, [field]: value });
+    let finalVal = value;
+    if (
+      field === "adviserName" ||
+      field === "adviserTitle" ||
+      field === "headTeacherName" ||
+      field === "headTeacherTitle"
+    ) {
+      finalVal = value.toUpperCase();
+    }
+    onSchoolDataChange({ ...schoolData, [field]: finalVal });
     onClearFieldError?.(field as string);
   };
 
@@ -227,8 +236,9 @@ export default function IDForm({
                 id="adviserName"
                 type="text"
                 required
+                style={{ textTransform: "uppercase" }}
                 className={validationErrors.adviserName ? "input-error" : ""}
-                placeholder="Enter Adviser Name"
+                placeholder="ENTER ADVISER NAME"
                 value={schoolData.adviserName}
                 onChange={(e) => handleSchoolChange("adviserName", e.target.value)}
               />
@@ -242,6 +252,7 @@ export default function IDForm({
                 id="adviserTitle"
                 type="text"
                 required
+                style={{ textTransform: "uppercase" }}
                 className={validationErrors.adviserTitle ? "input-error" : ""}
                 placeholder="e.g. ADVISER"
                 value={schoolData.adviserTitle}
