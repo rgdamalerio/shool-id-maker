@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { SchoolData, StudentData } from "@/config/config";
-import { enhanceImage } from "@/utils/imageEnhancer";
+import { enhanceImage, removeImageWhiteBackground } from "@/utils/imageEnhancer";
 import ImageEditorModal from "./ImageEditorModal";
 
 interface IDFormProps {
@@ -37,8 +37,14 @@ export default function IDForm({
     if (!file) return;
 
     const reader = new FileReader();
-    reader.onload = () => {
-      onSchoolDataChange({ ...schoolData, schoolLogo: reader.result as string });
+    reader.onload = async () => {
+      const dataUrl = reader.result as string;
+      try {
+        const transparentLogo = await removeImageWhiteBackground(dataUrl);
+        onSchoolDataChange({ ...schoolData, schoolLogo: transparentLogo });
+      } catch {
+        onSchoolDataChange({ ...schoolData, schoolLogo: dataUrl });
+      }
     };
     reader.readAsDataURL(file);
   };

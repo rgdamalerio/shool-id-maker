@@ -77,3 +77,77 @@ function applySharpenKernel(imageData: ImageData): ImageData {
 
   return output;
 }
+
+/**
+ * Removes faux checkerboard (gray & white squares) and white backgrounds from a seal/logo image.
+ */
+export async function removeImageWhiteBackground(dataUrl: string): Promise<string> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (!ctx) {
+          resolve(dataUrl);
+          return;
+        }
+        ctx.drawImage(img, 0, 0);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const { data, width, height } = imageData;
+
+        // Check if pixel is background (checkerboard gray/white or pure white)
+        const isBackground = (i: number) => {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const maxDiff = Math.max(Math.abs(r - g), Math.abs(g - b), Math.abs(r - b));
+          // Neutral gray/white (small color diff) and bright enough
+          return maxDiff < 30 && r > 115 && g > 115 && b > 115;
+        };
+
+        const visited = new Uint8Array(width * height);
+        const queue: number[] = [];
+
+        // Add 4 outer edges to queue
+        for (let x = 0; x < width; x++) {
+          queue.push(x, 0);
+          queue.push(x, height - 1);
+        }
+        for (let y = 0; y < height; y++) {
+          queue.push(0, y);
+          queue.push(width - 1, y);
+        }
+
+        while (queue.length > 0) {
+          const y = queue.pop()!;
+          const x = queue.pop()!;
+          const idx = y * width + x;
+
+          if (visited[idx]) continue;
+          visited[idx] = 1;
+
+          const pIdx = idx * 4;
+          if (isBackground(pIdx)) {
+            data[pIdx + 3] = 0; // Alpha = 0 (Transparent)
+
+            if (x > 0 && !visited[idx - 1]) queue.push(x - 1, y);
+            if (x < width - 1 && !visited[idx + 1]) queue.push(x + 1, y);
+            if (y > 0 && !visited[idx - width]) queue.push(x, y - 1);
+            if (y < height - 1 && !visited[idx + width]) queue.push(x, y + 1);
+          }
+        }
+
+        ctx.putImageData(imageData, 0, 0);
+        resolve(canvas.toDataURL("image/png"));
+      } catch {
+        resolve(dataUrl);
+      }
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
+}

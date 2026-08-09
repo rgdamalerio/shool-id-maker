@@ -4,7 +4,7 @@ import { useRef, useState, useCallback, useEffect } from "react";
 import { Theme, SchoolData, StudentData } from "@/config/config";
 import IDCardFront from "./IDCardFront";
 import IDCardBack from "./IDCardBack";
-import { exportToPDF, exportToImages } from "@/utils/pdfExporter";
+import { exportToPDF, exportBothImagesCombined } from "@/utils/pdfExporter";
 
 interface CardPreviewProps {
   theme: Theme;
@@ -18,7 +18,7 @@ export default function CardPreview({ theme, schoolData, studentData }: CardPrev
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [activeCard, setActiveCard] = useState(0);
   const [isExporting, setIsExporting] = useState(false);
-  const [exportType, setExportType] = useState<"pdf" | "image" | null>(null);
+  const [exportType, setExportType] = useState<string | null>(null);
 
   // Track active card via scroll position
   const handleScroll = useCallback(() => {
@@ -65,16 +65,16 @@ export default function CardPreview({ theme, schoolData, studentData }: CardPrev
     }
   };
 
-  // Handle PNG Images export
+  // Handle PNG Image export (Saves both Front & Back combined)
   const handleExportImages = async () => {
     if (!frontRef.current || !backRef.current) return;
     setIsExporting(true);
     setExportType("image");
     try {
-      await exportToImages(frontRef.current, backRef.current, studentData.name);
+      await exportBothImagesCombined(frontRef.current, backRef.current, studentData.name);
     } catch (error) {
-      console.error("Images export failed:", error);
-      alert("Failed to export images. Please try again.");
+      console.error("Image export failed:", error);
+      alert("Failed to export PNG image.");
     } finally {
       setIsExporting(false);
       setExportType(null);
@@ -167,7 +167,7 @@ export default function CardPreview({ theme, schoolData, studentData }: CardPrev
           Print
         </button>
 
-        {/* Secondary Export Options: PDF or PNG Images */}
+        {/* Secondary Row: Save as PDF & Save (PNG) */}
         <div className="secondary-export-row">
           <button
             className="export-btn secondary-btn"
@@ -205,7 +205,7 @@ export default function CardPreview({ theme, schoolData, studentData }: CardPrev
                   <circle cx="8.5" cy="8.5" r="1.5" />
                   <polyline points="21 15 16 10 5 21" />
                 </svg>
-                Save as Images (PNG)
+                Save (PNG)
               </>
             )}
           </button>

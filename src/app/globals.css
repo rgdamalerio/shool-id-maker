@@ -64,7 +64,9 @@ body {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ============================================
@@ -555,6 +557,305 @@ details[open] .form-section-header::after {
 /* ============================================
    ID Card Styles
    ============================================ */
+
+/* ============================================
+   Portrait DepEd ID Card Styles (CR80 Standard)
+   ============================================ */
+.id-card-portrait {
+  width: 270px;
+  height: 428px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFF8E7;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+}
+
+/* Header */
+.id-card-header-portrait {
+  position: relative;
+  padding: 5px 6px 10px 6px;
+  color: #000000;
+  overflow: hidden;
+}
+
+.header-content-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  position: relative;
+  z-index: 3;
+}
+
+.school-logo-wrapper {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.school-logo-portrait {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  background: transparent !important;
+  border-radius: 0 !important;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+}
+
+.header-text-portrait {
+  flex: 1;
+  text-align: center;
+  padding: 0 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-text-portrait .header-line {
+  font-size: 8.5px;
+  line-height: 1.12;
+  color: #000000;
+  font-weight: 700;
+  margin: 0;
+  text-align: center;
+  width: 100%;
+}
+
+.header-text-portrait .header-line.republic {
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+.header-text-portrait .header-line.department {
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.header-text-portrait .header-line.region,
+.header-text-portrait .header-line.division,
+.header-text-portrait .header-line.district {
+  font-size: 8px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.header-gold-wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 16px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.wave-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Body */
+.id-card-body-portrait {
+  padding: 4px 10px 2px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.body-top-row-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.photo-box-portrait {
+  width: 104px;
+  height: 116px;
+  border: 2px solid #002A54;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.body-right-portrait {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-left: 2px;
+}
+
+.deped-logo-portrait {
+  width: 85px;
+  height: auto;
+  max-height: 38px;
+  object-fit: contain;
+}
+
+.school-year-portrait {
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+  color: #000000;
+  font-family: var(--font-primary);
+  margin-top: 1px;
+}
+
+/* Fields */
+.id-fields-portrait {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.id-field-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.field-value-box-portrait {
+  width: 100%;
+  height: 22px;
+  background: #ffffff;
+  border: 1.5px solid #002A54;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #1a1a1a;
+  padding: 0 4px;
+  word-break: break-word;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.field-label-portrait {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #002A54;
+  text-align: center;
+}
+
+/* Footer Banner */
+.id-card-footer-portrait {
+  position: relative;
+  height: 22px;
+  margin-top: auto;
+  overflow: hidden;
+}
+
+.footer-green-banner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.footer-gold-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 16px;
+  pointer-events: none;
+}
+
+/* Back Card Portrait */
+.id-card-back-portrait {
+  justify-content: space-between;
+}
+
+.back-header-portrait {
+  padding: 6px 10px 14px;
+  text-align: center;
+}
+
+.emergency-title-portrait {
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.25;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.back-body-portrait {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 10px;
+}
+
+.important-notice-portrait {
+  text-align: center;
+  padding: 2px 4px;
+}
+
+.notice-title-portrait {
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 1px;
+}
+
+.notice-text-portrait {
+  font-size: 7.5px;
+  line-height: 1.3;
+  color: #333;
+}
+
+.signatures-portrait {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.signature-block-portrait {
+  text-align: center;
+}
+
+.signature-name-portrait {
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.signature-title-portrait {
+  font-size: 8px;
+  font-weight: 700;
+}
+
 .id-card {
   width: 340px;
   min-height: 214px;
@@ -866,9 +1167,12 @@ details[open] .form-section-header::after {
 }
 
 @keyframes floatPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 8px 24px rgba(46, 125, 50, 0.3), 0 2px 6px rgba(0, 0, 0, 0.15);
   }
+
   50% {
     box-shadow: 0 12px 30px rgba(46, 125, 50, 0.55), 0 4px 10px rgba(0, 0, 0, 0.25);
   }
@@ -1016,8 +1320,13 @@ details[open] .form-section-header::after {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .image-editor-modal {
@@ -1311,6 +1620,18 @@ details[open] .form-section-header::after {
   box-shadow: var(--shadow-md);
 }
 
+.secondary-btn.outline {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.secondary-btn.outline:hover:not(:disabled) {
+  background: var(--bg-page);
+  border-color: #2E7D32;
+  color: #1B5E20;
+}
+
 /* ============================================
    Print Styles (Browser Print - window.print())
    ============================================ */
@@ -1320,7 +1641,8 @@ details[open] .form-section-header::after {
     margin: 15mm;
   }
 
-  body, html {
+  body,
+  html {
     background: #ffffff !important;
     color: #000000 !important;
     padding: 0 !important;
@@ -1381,10 +1703,11 @@ details[open] .form-section-header::after {
     page-break-inside: avoid !important;
   }
 
-  .id-card {
-    width: 85.6mm !important;
-    height: 53.98mm !important;
-    min-height: 53.98mm !important;
+  .id-card,
+  .id-card-portrait {
+    width: 54.00mm !important;
+    height: 85.60mm !important;
+    aspect-ratio: 54.00 / 85.60 !important;
     box-shadow: none !important;
     border: 1px dashed #aaa !important;
     border-radius: 3.18mm !important;

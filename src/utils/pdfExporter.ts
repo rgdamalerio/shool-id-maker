@@ -1,25 +1,25 @@
 /**
- * Export and Print Utilities for School ID Cards.
- * Supports PDF export, PNG image export, and Direct Browser Printing.
+ * Export and Print Utilities for DepEd Student ID Cards.
+ * Supports PDF export, PNG image export (single & combined), and Direct Browser Printing.
  */
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 
-// Standard CR-80 ID card dimensions in mm (ISO/IEC 7810)
-const CARD_WIDTH_MM = 85.6;
-const CARD_HEIGHT_MM = 53.98;
+// Standard CR-80 Portrait ID card dimensions in mm (54.00 mm x 85.60 mm)
+const CARD_WIDTH_MM = 54.00;
+const CARD_HEIGHT_MM = 85.60;
 
 /**
- * Creates an exact-ratio offscreen clone of an ID card element to guarantee
- * 100% pixel accuracy during html2canvas rendering, avoiding mobile stretch/shrink issues.
+ * Creates an exact-ratio offscreen clone of a portrait ID card element to guarantee
+ * 100% pixel accuracy during html2canvas rendering.
  */
 async function captureCardCanvas(element: HTMLElement): Promise<HTMLCanvasElement> {
   const container = document.createElement("div");
   container.style.position = "absolute";
   container.style.left = "-9999px";
   container.style.top = "-9999px";
-  container.style.width = "342.4px"; // 85.6 * 4
-  container.style.height = "215.9px"; // 53.98 * 4
+  container.style.width = "270px";
+  container.style.height = "428px";
   container.style.overflow = "hidden";
   container.style.background = "transparent";
 
@@ -47,7 +47,7 @@ async function captureCardCanvas(element: HTMLElement): Promise<HTMLCanvasElemen
 }
 
 /**
- * Exports Front & Back ID Cards as a crisp, dimension-accurate PDF.
+ * Exports Front & Back Portrait ID Cards as a crisp, dimension-accurate PDF.
  */
 export async function exportToPDF(
   frontElement: HTMLElement,
@@ -58,7 +58,7 @@ export async function exportToPDF(
   const backCanvas = await captureCardCanvas(backElement);
 
   const pdf = new jsPDF({
-    orientation: "landscape",
+    orientation: "portrait",
     unit: "mm",
     format: [CARD_WIDTH_MM, CARD_HEIGHT_MM],
   });
@@ -68,7 +68,7 @@ export async function exportToPDF(
   pdf.addImage(frontImgData, "PNG", 0, 0, CARD_WIDTH_MM, CARD_HEIGHT_MM);
 
   // Back Card
-  pdf.addPage([CARD_WIDTH_MM, CARD_HEIGHT_MM], "landscape");
+  pdf.addPage([CARD_WIDTH_MM, CARD_HEIGHT_MM], "portrait");
   const backImgData = backCanvas.toDataURL("image/png");
   pdf.addImage(backImgData, "PNG", 0, 0, CARD_WIDTH_MM, CARD_HEIGHT_MM);
 
@@ -77,9 +77,26 @@ export async function exportToPDF(
 }
 
 /**
- * Exports Front & Back ID Cards as individual PNG image files.
+ * Exports a single ID Card (Front or Back) as a PNG image file.
  */
-export async function exportToImages(
+export async function exportSingleImage(
+  element: HTMLElement,
+  studentName: string,
+  side: "Front" | "Back"
+): Promise<void> {
+  const canvas = await captureCardCanvas(element);
+  const safeName = studentName.trim().replace(/\s+/g, "-") || "student";
+
+  const link = document.createElement("a");
+  link.download = `${safeName}-ID-${side}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
+/**
+ * Exports Front & Back ID Cards combined side-by-side onto a single high-res PNG image.
+ */
+export async function exportBothImagesCombined(
   frontElement: HTMLElement,
   backElement: HTMLElement,
   studentName: string
@@ -88,18 +105,34 @@ export async function exportToImages(
   const backCanvas = await captureCardCanvas(backElement);
   const safeName = studentName.trim().replace(/\s+/g, "-") || "student";
 
-  // Download Front PNG
-  const frontLink = document.createElement("a");
-  frontLink.download = `${safeName}-ID-Front.png`;
-  frontLink.href = frontCanvas.toDataURL("image/png");
-  frontLink.click();
+  const gap = 30;
+  const combinedCanvas = document.createElement("canvas");
+  combinedCanvas.width = frontCanvas.width + backCanvas.width + gap;
+  combinedCanvas.height = Math.max(frontCanvas.height, backCanvas.height);
 
-  // Short timeout before second download
-  await new Promise((res) => setTimeout(res, 300));
+  const ctx = combinedCanvas.getContext("2d");
+  if (ctx) {
+    // Fill transparent or clean background
+    ctx.clearRect(0, 0, combinedCanvas.width, combinedCanvas.height);
+    // Draw Front
+    ctx.drawImage(frontCanvas, 0, 0);
+    // Draw Back
+    ctx.drawImage(backCanvas, frontCanvas.width + gap, 0);
 
-  // Download Back PNG
-  const backLink = document.createElement("a");
-  backLink.download = `${safeName}-ID-Back.png`;
-  backLink.href = backCanvas.toDataURL("image/png");
-  backLink.click();
+    const link = document.createElement("a");
+    link.download = `${safeName}-ID-Front-and-Back.png`;
+    link.href = combinedCanvas.toDataURL("image/png");
+    link.click();
+  }
+}
+
+/**
+ * Legacy exportToImages function - exports both Front & Back images.
+ */
+export async function exportToImages(
+  frontElement: HTMLElement,
+  backElement: HTMLElement,
+  studentName: string
+): Promise<void> {
+  await exportBothImagesCombined(frontElement, backElement, studentName);
 }

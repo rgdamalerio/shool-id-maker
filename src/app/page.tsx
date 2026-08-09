@@ -41,7 +41,10 @@ export default function Home() {
           adviserTitle: parsed.adviserTitle || "",
           headTeacherName: parsed.headTeacherName || DEFAULT_SCHOOL_DATA.headTeacherName,
           headTeacherTitle: parsed.headTeacherTitle || DEFAULT_SCHOOL_DATA.headTeacherTitle,
-          schoolLogo: parsed.schoolLogo || DEFAULT_SCHOOL_DATA.schoolLogo,
+          schoolLogo:
+            !parsed.schoolLogo || parsed.schoolLogo === "/school-logo.png"
+              ? DEFAULT_SCHOOL_DATA.schoolLogo
+              : parsed.schoolLogo,
         });
       }
 
