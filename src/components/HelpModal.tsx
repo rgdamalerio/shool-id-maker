@@ -290,7 +290,7 @@ export default function HelpModal({ isOpen, onClose }: HelpModalProps) {
                     >
                       Roel G Damalerio
                     </a>
-                    . All Rights Reserved. Free for educational and school administrative use.
+                    . All Rights Reserved. School ID Maker is 100% free for educational and administrative use — feel free to donate or support!
                   </p>
                 </div>
               </div>

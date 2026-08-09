@@ -110,8 +110,8 @@ school-id-maker/
 
 Copyright &copy; 2026 **[Roel G Damalerio](https://www.facebook.com/roel.damalerio.2025)**. All Rights Reserved.
 
-Designed and developed by **Roel G Damalerio**. Free for educational and school administrative use.
+Designed and developed by **Roel G Damalerio**. School ID Maker is **100% Free** for educational and administrative use — feel free to support or donate!
 
 ---
 
-*For support, inquiries, or feedback, feel free to reach out via [Facebook](https://www.facebook.com/roel.damalerio.2025).*
+*For support, inquiries, donations, or feedback, feel free to reach out via [Facebook](https://www.facebook.com/roel.damalerio.2025).*

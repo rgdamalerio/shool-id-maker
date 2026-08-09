@@ -5,20 +5,66 @@ import { Theme, SchoolData, StudentData } from "@/config/config";
 import IDCardFront from "./IDCardFront";
 import IDCardBack from "./IDCardBack";
 import { exportToPDF, exportBothImagesCombined } from "@/utils/pdfExporter";
+import { validateSchoolAndStudentForm } from "@/utils/validation";
 
 interface CardPreviewProps {
   theme: Theme;
   schoolData: SchoolData;
   studentData: StudentData;
+  setValidationErrors: (errors: Record<string, boolean>) => void;
 }
 
-export default function CardPreview({ theme, schoolData, studentData }: CardPreviewProps) {
+export default function CardPreview({
+  theme,
+  schoolData,
+  studentData,
+  setValidationErrors,
+}: CardPreviewProps) {
   const frontRef = useRef<HTMLDivElement>(null);
   const backRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [activeCard, setActiveCard] = useState(0);
   const [isExporting, setIsExporting] = useState(false);
   const [exportType, setExportType] = useState<string | null>(null);
+
+  // Validate form fields before any action and trigger inline error tooltips
+  const checkFormValidation = (): boolean => {
+    const result = validateSchoolAndStudentForm(schoolData, studentData);
+    if (!result.isValid) {
+      const errMap: Record<string, boolean> = {};
+      result.missingFields.forEach((item) => {
+        errMap[item.key] = true;
+      });
+
+      // Populate inline errors on form fields
+      setValidationErrors(errMap);
+
+      // Open school details if any school field has error
+      const schoolDetails = document.querySelector(".form-section") as HTMLDetailsElement | null;
+      if (schoolDetails) {
+        schoolDetails.open = true;
+      }
+
+      // Smooth scroll to form section and focus first missing field
+      setTimeout(() => {
+        const firstErrorEl = document.querySelector(".input-error, .upload-area.input-error") as HTMLElement | null;
+        if (firstErrorEl) {
+          firstErrorEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (typeof firstErrorEl.focus === "function") {
+            firstErrorEl.focus();
+          }
+        } else {
+          const formEl = document.getElementById("form-section");
+          if (formEl) formEl.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 50);
+
+      return false;
+    }
+
+    setValidationErrors({});
+    return true;
+  };
 
   // Track active card via scroll position
   const handleScroll = useCallback(() => {
@@ -46,11 +92,13 @@ export default function CardPreview({ theme, schoolData, studentData }: CardPrev
 
   // Direct Browser Print (window.print())
   const handleDirectPrint = () => {
+    if (!checkFormValidation()) return;
     window.print();
   };
 
   // Handle PDF export
   const handleExportPDF = async () => {
+    if (!checkFormValidation()) return;
     if (!frontRef.current || !backRef.current) return;
     setIsExporting(true);
     setExportType("pdf");
@@ -67,6 +115,7 @@ export default function CardPreview({ theme, schoolData, studentData }: CardPrev
 
   // Handle PNG Image export (Saves both Front & Back combined)
   const handleExportImages = async () => {
+    if (!checkFormValidation()) return;
     if (!frontRef.current || !backRef.current) return;
     setIsExporting(true);
     setExportType("image");

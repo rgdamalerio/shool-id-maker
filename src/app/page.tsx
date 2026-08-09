@@ -82,7 +82,17 @@ export default function Home() {
     setIsLoaded(true);
   }, []);
 
-  // Save school data to localStorage on change
+  const [validationErrors, setValidationErrors] = useState<Record<string, boolean>>({});
+
+  const handleClearFieldError = useCallback((fieldKey: string) => {
+    setValidationErrors((prev) => {
+      if (!prev[fieldKey]) return prev;
+      const next = { ...prev };
+      delete next[fieldKey];
+      return next;
+    });
+  }, []);
+
   const handleSchoolDataChange = useCallback((data: SchoolData) => {
     setSchoolData(data);
     try {
@@ -90,6 +100,10 @@ export default function Home() {
     } catch {
       // Ignore
     }
+  }, []);
+
+  const handleStudentDataChange = useCallback((data: StudentData) => {
+    setStudentData(data);
   }, []);
 
   // Save theme to localStorage on change
@@ -104,6 +118,7 @@ export default function Home() {
 
   const handleClearStudent = useCallback(() => {
     setStudentData(DEFAULT_STUDENT_DATA);
+    setValidationErrors({});
   }, []);
 
   // Prevent flash of default content before localStorage loads
@@ -156,9 +171,11 @@ export default function Home() {
           <IDForm
             schoolData={schoolData}
             studentData={studentData}
+            validationErrors={validationErrors}
             onSchoolDataChange={handleSchoolDataChange}
-            onStudentDataChange={setStudentData}
+            onStudentDataChange={handleStudentDataChange}
             onClearStudent={handleClearStudent}
+            onClearFieldError={handleClearFieldError}
           />
         </div>
         <div className="panel-right" id="preview-section">
@@ -166,6 +183,7 @@ export default function Home() {
             theme={selectedTheme}
             schoolData={schoolData}
             studentData={studentData}
+            setValidationErrors={setValidationErrors}
           />
         </div>
       </main>
@@ -187,7 +205,7 @@ export default function Home() {
           >
             Roel G Damalerio
           </a>
-          . All Rights Reserved. &bull; School ID Maker
+          . All Rights Reserved. &bull; School ID Maker is 100% Free &mdash; Feel free to donate!
         </p>
       </footer>
     </div>
