@@ -13,6 +13,7 @@ import ThemeSelector from "@/components/ThemeSelector";
 import IDForm from "@/components/IDForm";
 import CardPreview from "@/components/CardPreview";
 import FloatingScrollButton from "@/components/FloatingScrollButton";
+import HelpModal from "@/components/HelpModal";
 
 const STORAGE_KEY_SCHOOL = "school-id-maker-school";
 const STORAGE_KEY_THEME = "school-id-maker-theme";
@@ -22,6 +23,28 @@ export default function Home() {
   const [studentData, setStudentData] = useState<StudentData>(DEFAULT_STUDENT_DATA);
   const [selectedTheme, setSelectedTheme] = useState<Theme>(THEMES[0]);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
+
+  // Keyboard shortcut listener for '?' key to open Help Modal
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Don't trigger if user is typing inside an input or textarea
+      const target = e.target as HTMLElement;
+      if (
+        target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.isContentEditable
+      ) {
+        return;
+      }
+      if (e.key === "?") {
+        e.preventDefault();
+        setIsHelpOpen(true);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   // Load from localStorage on mount
   useEffect(() => {
@@ -109,7 +132,22 @@ export default function Home() {
             <p className="brand-tagline">Generate professional student ID cards</p>
           </div>
         </div>
-        <ThemeSelector selectedTheme={selectedTheme} onThemeChange={handleThemeChange} />
+
+        <div className="header-actions">
+          <button
+            className="help-trigger-btn"
+            onClick={() => setIsHelpOpen(true)}
+            title="How to Use & Help Guide (Press ?)"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>How to Use</span>
+          </button>
+          <ThemeSelector selectedTheme={selectedTheme} onThemeChange={handleThemeChange} />
+        </div>
       </header>
 
       {/* Main Content — Split Layout */}
@@ -135,9 +173,22 @@ export default function Home() {
       {/* Floating Scroll Button for Mobile */}
       <FloatingScrollButton />
 
+      {/* Help / How-To Modal */}
+      <HelpModal isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
+
       {/* Footer */}
       <footer className="app-footer">
-        <p>School ID Maker &bull; Free tool for generating student identification cards</p>
+        <p>
+          Copyright &copy; {new Date().getFullYear()}{" "}
+          <a
+            href="https://www.facebook.com/roel.damalerio.2025"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Roel G Damalerio
+          </a>
+          . All Rights Reserved. &bull; School ID Maker
+        </p>
       </footer>
     </div>
   );
