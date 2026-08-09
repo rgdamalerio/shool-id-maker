@@ -52,8 +52,8 @@ export const DEFAULT_SCHOOL_DATA: SchoolData = {
   schoolYear: `${currentYear} - ${nextYear}`,
   adviserName: "",
   adviserTitle: "",
-  headTeacherName: "ARLENE D. AUNZO",
-  headTeacherTitle: "HEAD TEACHER III",
+  headTeacherName: "",
+  headTeacherTitle: "",
   schoolLogo: "/school-logo.png",
 };
 

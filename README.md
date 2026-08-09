@@ -2,7 +2,9 @@
 
 > **Generate professional, print-ready student identification cards directly in your browser.**
 
-School ID Maker is a free, modern, privacy-focused web application designed to help school administrators, teachers, and staff quickly create, customize, enhance, and export student ID cards with dual-sided previews, auto background removal, barcode/QR code generation, and standard CR80 PVC printing support.
+School ID Maker is a free, modern, privacy-focused web application designed to help school administrators, teachers, and staff quickly create, customize, enhance, and export student ID cards with dual-sided previews, auto background removal, and standard CR80 PVC printing support.
+
+> 📌 **Note**: The default configuration and school details of this project are set for **Poblacion Doz Elementary School**, but the application is **100% free to update, customize, and configure** according to your school's specific needs.
 
 ---
 
@@ -12,14 +14,14 @@ School ID Maker is a free, modern, privacy-focused web application designed to h
 - **🎨 8 Preset Color Themes**: Includes DepEd Blue, Emerald Green, Royal Gold, Crimson, Maroon, Purple, Navy, and Slate themes.
 - **🖼️ Built-in Image Enhancer & Editor**:
   - Automatic white background removal for student photos & school logos.
-  - Interactive crop, zoom, pan, 90° rotation, brightness, and contrast controls.
-- **📊 Automatic Barcode & QR Code Generation**: Dynamically generates scannable barcode & QR codes on the back of the card based on the student's LRN (Learner Reference Number).
+  - Interactive crop, zoom (default 30%), pan, 90° rotation, brightness, and contrast controls.
 - **🖨️ High-DPI Printing & PDF/PNG Export**:
   - Export single or dual-sided ID cards as high-resolution PNG images.
   - Export print-ready PDFs sized to standard **CR80 PVC card dimensions** (3.375" × 2.125" / 85.6mm × 53.9mm).
-  - Browser print mode optimized for glossy photo paper & laminating pouches.
+  - Browser print mode (`window.print()`) with uniform scaling optimized for glossy photo paper & laminating pouches.
 - **🔒 100% Client-Side Privacy**: All student data and photo processing happen strictly inside your browser. No photos or personal information are uploaded to external servers.
 - **💾 Local Storage Auto-Save**: Automatically remembers school information (name, region, division, district, logo, and signatories) so you don't re-type data for every student.
+- **✅ Smart Form Validation & Tooltips**: Highlights missing required fields with visual red borders and inline tooltip error badges before allowing print or export actions.
 - **❓ Interactive How-To / Help Guide**: Built-in tabbed guide accessible via header button or pressing the `?` key (`Esc` to close).
 
 ---
@@ -30,9 +32,8 @@ School ID Maker is a free, modern, privacy-focused web application designed to h
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **UI & Styling**: Vanilla CSS3 (Custom Glassmorphism Design System & CSS Variables)
 - **Libraries**:
-  - `html-to-image`: Canvas rendering & image export
-  - `jspdf`: High-resolution PDF generation
-  - `jsbarcode` & `qrcode`: Scannable code generation
+  - `html-to-image`: Canvas rendering & high-res image export
+  - `jspdf`: High-resolution PDF document generation
 
 ---
 
@@ -83,24 +84,25 @@ Ensure you have **Node.js** (v18.0.0 or higher, recommended v22.x) installed on 
 school-id-maker/
 ├── src/
 │   ├── app/
-│   │   ├── globals.css         # Main design system & theme CSS variables
-│   │   ├── layout.tsx          # Root HTML layout & fonts
+│   │   ├── globals.css         # Main design system, theme variables & print CSS
+│   │   ├── layout.tsx          # Root HTML layout & Google Fonts
 │   │   └── page.tsx            # Main application page & state coordinator
 │   ├── components/
 │   │   ├── CardPreview.tsx     # Front & Back card viewport & export toolbar
 │   │   ├── IDCardFront.tsx     # Front card layout component
-│   │   ├── IDCardBack.tsx      # Back card layout component (Barcode/QR)
-│   │   ├── IDForm.tsx          # Input form for school & student details
+│   │   ├── IDCardBack.tsx      # Back card layout component (Emergency contact & signatures)
+│   │   ├── IDForm.tsx          # Input form with inline tooltip validation
 │   │   ├── ImageEditorModal.tsx# Photo cropping, enhancement & rotation modal
 │   │   ├── HelpModal.tsx       # Tabbed How-To guide & FAQ modal
 │   │   ├── ThemeSelector.tsx   # Preset color theme dropdown
 │   │   └── FloatingScrollButton.tsx # Mobile scroll navigation helper
 │   ├── config/
-│   │   └── config.ts           # Themes, school/student default types & data
+│   │   └── config.ts           # Preset themes & default school/student data models
 │   └── utils/
-│       ├── imageEnhancer.ts    # Auto background remover & canvas utilities
-│       └── pdfExporter.ts      # PDF document compiler & PNG downloader
-├── public/                     # Default assets (school logo, fallback photo)
+│       ├── imageEnhancer.ts    # Auto background remover & canvas image enhancer
+│       ├── pdfExporter.ts      # PDF document compiler & PNG downloader
+│       └── validation.ts       # Form validation helper for required fields
+├── public/                     # Default assets (school logo, DepEd logo)
 └── README.md
 ```
 

@@ -266,11 +266,6 @@ export default function HelpModal({ isOpen, onClose }: HelpModalProps) {
                 </div>
 
                 <div className="faq-item">
-                  <h4>📱 Is there QR Code or Barcode support?</h4>
-                  <p>Yes! The back side of the card automatically generates a scannable Barcode and QR Code based on the student&apos;s LRN for quick attendance or library verification.</p>
-                </div>
-
-                <div className="faq-item">
                   <h4>⌨️ Useful Keyboard Shortcuts</h4>
                   <div className="shortcuts-box">
                     <div className="shortcut-row"><kbd>?</kbd> <span>Open this Help & How-To guide</span></div>

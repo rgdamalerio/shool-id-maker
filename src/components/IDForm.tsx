@@ -271,8 +271,9 @@ export default function IDForm({
                 id="headTeacherName"
                 type="text"
                 required
+                style={{ textTransform: "uppercase" }}
                 className={validationErrors.headTeacherName ? "input-error" : ""}
-                placeholder="e.g. ARLENE D."
+                placeholder="ENTER HEAD TEACHER NAME"
                 value={schoolData.headTeacherName}
                 onChange={(e) => handleSchoolChange("headTeacherName", e.target.value)}
               />
@@ -286,6 +287,7 @@ export default function IDForm({
                 id="headTeacherTitle"
                 type="text"
                 required
+                style={{ textTransform: "uppercase" }}
                 className={validationErrors.headTeacherTitle ? "input-error" : ""}
                 placeholder="e.g. HEAD TEACHER III"
                 value={schoolData.headTeacherTitle}
