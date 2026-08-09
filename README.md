@@ -19,6 +19,7 @@ School ID Maker is a free, modern, privacy-focused web application designed to h
   - Export single or dual-sided ID cards as high-resolution PNG images.
   - Export print-ready PDFs sized to standard **CR80 PVC card dimensions** (3.375" × 2.125" / 85.6mm × 53.9mm).
   - Browser print mode (`window.print()`) with uniform scaling optimized for glossy photo paper & laminating pouches.
+- **📱 Fully Responsive Mobile View**: Optimized single-column layout for mobile smartphones & tablets, complete with auto-wrapping controls and a floating scroll button for seamless navigation between form entry and live card preview.
 - **🔒 100% Client-Side Privacy**: All student data and photo processing happen strictly inside your browser. No photos or personal information are uploaded to external servers.
 - **💾 Local Storage Auto-Save**: Automatically remembers school information (name, region, division, district, logo, and signatories) so you don't re-type data for every student.
 - **✅ Smart Form Validation & Tooltips**: Highlights missing required fields with visual red borders and inline tooltip error badges before allowing print or export actions.
@@ -75,6 +76,17 @@ Ensure you have **Node.js** (v18.0.0 or higher, recommended v22.x) installed on 
 | **Print Output Resolution** | `300 DPI` (High Clarity) |
 | **Recommended Paper** | Glossy Photo Paper (200-250 gsm) or Printable PVC Sheets |
 | **Printer Scale Setting** | **100% / Actual Size** (Do *not* fit to page) |
+
+---
+
+## 📱 Mobile View & Responsive Layout
+
+School ID Maker includes a mobile-first responsive architecture built specifically for small screens (down to 320px width):
+
+- **Zero Horizontal Scrolling**: Form fields, inputs, headers, and swatches scale dynamically to 100% of the device screen width with zero awkward right-scrolling.
+- **Single-Column Mobile Stack**: On screens narrower than 900px, the application seamlessly converts from a side-by-side split layout to an optimized single-column workflow.
+- **Floating Quick-Nav Button**: A floating action button (`Edit Form` / `View Preview`) appears at the bottom right corner of mobile viewports to instantly jump between the input form and live ID preview card.
+- **Touch-Optimized Controls**: All form inputs, theme swatches, photo editing tools, and action buttons are styled with comfortable touch targets.
 
 ---
 

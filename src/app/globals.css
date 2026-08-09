@@ -27,16 +27,16 @@
   --transition: 0.2s ease;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+html,
 body {
   font-family: var(--font-primary);
   background: var(--bg-page);
   color: var(--text-primary);
   line-height: 1.6;
   min-height: 100vh;
+  max-width: 100vw;
+  width: 100%;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -74,11 +74,14 @@ body {
    ============================================ */
 .app-container {
   max-width: 1400px;
+  width: 100%;
   margin: 0 auto;
   padding: 0 1.5rem;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 /* ============================================
@@ -133,6 +136,8 @@ body {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .theme-label {
@@ -141,11 +146,13 @@ body {
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  white-space: nowrap;
 }
 
 .theme-swatches {
   display: flex;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .theme-swatch {
@@ -181,6 +188,10 @@ body {
   gap: 2rem;
   flex: 1;
   align-items: start;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .panel-left {
@@ -189,6 +200,10 @@ body {
   padding-right: 0.5rem;
   scrollbar-width: thin;
   scrollbar-color: #ccc transparent;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .panel-left::-webkit-scrollbar {
@@ -207,6 +222,10 @@ body {
 .panel-right {
   position: sticky;
   top: 1rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 /* ============================================
@@ -216,6 +235,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .form-section {
@@ -225,6 +248,10 @@ body {
   border: 1px solid var(--border-color);
   overflow: hidden;
   transition: box-shadow var(--transition);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .form-section:hover {
@@ -302,6 +329,9 @@ details[open] .form-section-header::after {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .form-group {
@@ -309,6 +339,10 @@ details[open] .form-section-header::after {
   flex-direction: column;
   gap: 0.3rem;
   flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .form-group label {
@@ -319,7 +353,12 @@ details[open] .form-section-header::after {
   letter-spacing: 0.04em;
 }
 
-.form-group input[type="text"] {
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 0.65rem 0.85rem;
   border: 1.5px solid var(--border-color);
   border-radius: 8px;
@@ -331,7 +370,9 @@ details[open] .form-section-header::after {
   outline: none;
 }
 
-.form-group input[type="text"]:focus {
+.form-group input[type="text"]:focus,
+.form-group select:focus,
+.form-group textarea:focus {
   border-color: #2E7D32;
   box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
   background: white;
@@ -346,6 +387,10 @@ details[open] .form-section-header::after {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 /* Upload Areas */
@@ -1250,9 +1295,23 @@ details[open] .form-section-header::after {
     justify-content: flex-start;
   }
 
+  .header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .help-trigger-btn {
+    align-self: flex-start;
+  }
+
   .theme-selector {
     justify-content: space-between;
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     background: var(--bg-card);
     padding: 0.6rem 1rem;
     border-radius: var(--border-radius);
@@ -1267,20 +1326,33 @@ details[open] .form-section-header::after {
 @media (max-width: 480px) {
   .app-container {
     padding: 0 0.75rem 5rem;
+    overflow-x: hidden;
   }
 
-  .id-card {
-    width: 310px;
-    min-height: 195px;
+  .form-fields {
+    padding: 0.85rem 0.75rem;
+  }
+
+  .form-section-header {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .theme-selector {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.65rem 0.85rem;
   }
 
   .theme-swatches {
-    gap: 0.35rem;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    width: 100%;
   }
 
   .theme-swatch {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
   }
 
   .floating-scroll-btn {
