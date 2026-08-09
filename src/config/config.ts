@@ -41,12 +41,15 @@ export interface StudentData {
   address: string;
 }
 
+const currentYear = new Date().getFullYear();
+const nextYear = currentYear + 1;
+
 export const DEFAULT_SCHOOL_DATA: SchoolData = {
   schoolName: "Poblacion Doz Elementary School",
   region: "Caraga Administrative Region",
   division: "Division of Agusan del Norte",
   district: "R.T.R District",
-  schoolYear: "2025 - 2026",
+  schoolYear: `${currentYear} - ${nextYear}`,
   adviserName: "",
   adviserTitle: "",
   headTeacherName: "ARLENE D. AUNZO",

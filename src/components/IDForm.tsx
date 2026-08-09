@@ -189,7 +189,7 @@ export default function IDForm({
               type="text"
               required
               className={validationErrors.schoolYear ? "input-error" : ""}
-              placeholder="e.g. S.Y. 2025-2026"
+              placeholder="e.g. 2026 - 2027"
               value={schoolData.schoolYear}
               onChange={(e) => handleSchoolChange("schoolYear", e.target.value)}
             />
